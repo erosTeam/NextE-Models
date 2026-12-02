@@ -162,3 +162,7 @@ package and from the YSGYolo region detector.
 
 The immutable model-pack release carries the original ONNX, the extracted ncnn FP16 artifacts,
 the conversion script and the full GPL-3.0 license text.
+
+## QuickSRNet Medium
+
+Qualcomm AIMET Model Zoo provides the Medium 2× checkpoint under its [BSD 3-Clause license](models/quicksrnet-medium-2x/LICENSE-AIMET-Model-Zoo.txt). The [conversion notice](models/quicksrnet-medium-2x/NOTICE.txt) and license accompany the generated assets. The MindSpore Lite schema sources retain their Apache 2.0 notices.

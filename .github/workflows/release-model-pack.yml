@@ -95,6 +95,22 @@ jobs:
             --pattern '*.zip' \
             --pattern '*.param' \
             --pattern '*.bin'
+          python scripts/fetch_locked_source.py models/quicksrnet-medium-2x/source.lock.json downloads/quicksrnet.pth.tar
+          python scripts/fetch_locked_source.py models/quicksrnet-medium-2x/source.lock.json downloads/flatc.zip --entry converter
+          mkdir -p work/quicksrnet-flatc
+          unzip -q downloads/flatc.zip -d work/quicksrnet-flatc
+          python models/quicksrnet-medium-2x/export.py downloads/quicksrnet.pth.tar artifacts/model-pack \
+            --schema models/quicksrnet-medium-2x/model.fbs --flatc work/quicksrnet-flatc/flatc
+          python - <<'PYMODEL'
+          import hashlib, json, pathlib
+          lock = json.loads(pathlib.Path("models/quicksrnet-medium-2x/source.lock.json").read_text())
+          for artifact in lock["artifacts"]:
+              data = (pathlib.Path("artifacts/model-pack") / artifact["fileName"]).read_bytes()
+              assert len(data) == artifact["bytes"] and hashlib.sha256(data).hexdigest() == artifact["sha256"], artifact["fileName"]
+          PYMODEL
+          cp models/quicksrnet-medium-2x/LICENSE-AIMET-Model-Zoo.txt artifacts/model-pack/QuickSRNet-LICENSE.txt
+          cp models/quicksrnet-medium-2x/NOTICE.txt artifacts/model-pack/QuickSRNet-NOTICE.txt
+          cp models/quicksrnet-medium-2x/source.lock.json artifacts/model-pack/quicksrnet-medium-2x-source.lock.json
           cp models/ysgyolo-1.2-os1/sources/ysgyolo_1.2_OS1.0.pt \
             artifacts/model-pack/ysgyolo_1.2_OS1.0.pt
           cp downloads/ysgyolo_1.2_OS1.0.onnx \

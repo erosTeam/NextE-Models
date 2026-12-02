@@ -214,3 +214,7 @@ python scripts/convert_comic_text_mask_ctd_to_ncnn.py \
 
 应用设置中仍是一个“端侧漫画模型”能力包，但 YSGYolo、CTD、PP-OCRv5 与 AOT 四个组件的
 职责和许可分别展示、分别保留。
+
+## QuickSRNet Medium 2×
+
+统一模型包从 model-pack-v1.1.7 起提供经过 197 和 237 真机验证的 FP16 MindIR 和 ncnn 参数、权重。模型文件按需下载。来源、固定校验值及转换输入见 [source.lock.json](models/quicksrnet-medium-2x/source.lock.json)，设备读数见 [device-validation.json](models/quicksrnet-medium-2x/device-validation.json)。

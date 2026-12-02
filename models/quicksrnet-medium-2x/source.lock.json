@@ -1,0 +1,54 @@
+{
+  "upstream": {
+    "url": "https://github.com/quic/aimet-model-zoo",
+    "license": "BSD-3-Clause"
+  },
+  "checkpoint": {
+    "fileName": "quicksrnet_medium_2x_checkpoint_float32.pth.tar",
+    "bytes": 621351,
+    "sha256": "a0d176b40a649e45a176c3b53f45e0237015f4f2c17b157ef5c81e38c4442a0d",
+    "url": "https://github.com/quic/aimet-model-zoo/releases/download/phase_2_january_artifacts/quicksrnet_medium_2x_checkpoint_float32.pth.tar"
+  },
+  "converter": {
+    "fileName": "Linux.flatc.binary.clang++-18.zip",
+    "bytes": 2722661,
+    "sha256": "e3f53135eeda08b30730fc3bc457a4e773d7bdebed76245b8effee345fd82673",
+    "url": "https://github.com/google/flatbuffers/releases/download/v25.2.10/Linux.flatc.binary.clang++-18.zip"
+  },
+  "artifacts": [
+    {
+      "fileName": "quicksrnet-medium-2x.bin",
+      "bytes": 101948,
+      "sha256": "3592c0429f7a86789b854c8b6d03f7d6b555aa8153dca9eedb54dc782a4c62a8"
+    },
+    {
+      "fileName": "quicksrnet-medium-2x.ms",
+      "bytes": 105872,
+      "sha256": "3d6a631bd5ca1c1c7a93a126d75e9b6fe9263276e2234618d2bbce09688ed4c5"
+    },
+    {
+      "fileName": "quicksrnet-medium-2x.param",
+      "bytes": 599,
+      "sha256": "1f2e841e86e690ba65861feb341a184c811929f7d9b96f3bd9ba3c9bd22e5fed"
+    }
+  ],
+  "runtimeContract": {
+    "engine": "mindspore-lite-nnrt",
+    "inputDataType": "FLOAT32",
+    "inputFormat": "NCHW",
+    "inputShape": [
+      1,
+      3,
+      156,
+      156
+    ],
+    "outputDataType": "FLOAT32",
+    "outputFormat": "NCHW",
+    "outputShape": [
+      1,
+      3,
+      284,
+      284
+    ]
+  }
+}
