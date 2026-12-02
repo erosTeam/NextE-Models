@@ -1,0 +1,19 @@
+{
+  "source": "MangaJaNai V1 1200p",
+  "base_sha256": "7be27e89b087f5d8f122dfeefbe815d784daec93f29accfdb956fee103dd133c",
+  "deltas_sha256": "2829bb5388ddbf868713562c87aa13cfaf861e421c309ad70f1741e415da374f",
+  "profiles": {
+    "17": {
+      "rrdb_count": 17,
+      "sha256": "3c7b122b66907baef0854029b9d25569ff543f082db5f065d82c28083980bb49"
+    },
+    "12": {
+      "rrdb_count": 12,
+      "sha256": "ec0f70a7d126a36e23a6fb861e90911954a369a9b6854694054aa0859c0d37e4"
+    },
+    "8": {
+      "rrdb_count": 8,
+      "sha256": "e70d30b71caa7cf8387baf0bf894a689c9820e4f9d5dc6582cf95447f6514613"
+    }
+  }
+}
