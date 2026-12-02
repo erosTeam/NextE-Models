@@ -2,6 +2,8 @@
 
 使用 the-database 发布的 1200p 权重。常见输入高度覆盖 1200 至 2048 像素，本次使用 1200p 档测试真实的 960 像素高低清页。模型针对黑白漫画，包含网点重建。原始印刷网点的相位和频率无法从低清图唯一确定。[作者说明](https://github.com/the-database/MangaJaNai) · [1.0.0 权重合集](https://github.com/the-database/MangaJaNai/releases/tag/1.0.0) · [1.0.0 随附许可 CC BY-NC-SA 4.0](https://github.com/the-database/MangaJaNai/blob/1.0.0/LICENSE)
 
+画质候选采用整页单模型。对大页切块时，每一块都使用同一份 MangaJaNai 权重及相同的上下文和拼接规则。试验中，轻量 ACNet 与 MangaJaNai 混用于同页，会在连续网点区域留下平灰补丁。即使放宽选区保护网点，八页端到端耗时也只节省约一成。混合结果仅作历史对照。
+
 ## 转换
 
 从作者的 MangaJaNai_V1_ModelsOnly.zip 提取 `2x_MangaJaNai_1200p_V1_ESRGAN_70k.pth`。从本仓模型包 1.0.0 取 `realesrgan-x2plus-180-fp16.ms` 作为 23 个 RRDB 模块的计算图模板。使用 Python、PyTorch、NumPy 和 flatbuffers。转换器核对两个输入的 SHA-256，替换全部 702 个学习参数，将像素重排折叠进第一层卷积，并校验最终文件。[固定图模板](https://github.com/erosTeam/NextE-Models/releases/download/model-pack-v1.0.0/realesrgan-x2plus-180-fp16.ms)
