@@ -108,6 +108,11 @@ jobs:
               data = (pathlib.Path("artifacts/model-pack") / artifact["fileName"]).read_bytes()
               assert len(data) == artifact["bytes"] and hashlib.sha256(data).hexdigest() == artifact["sha256"], artifact["fileName"]
           PYMODEL
+          python -m pip install flatbuffers==25.12.19
+          python models/reader-comparison-2x/build.py --cache work/reader-sources \
+            --output artifacts/model-pack --flatc work/quicksrnet-flatc/flatc
+          cp models/reader-comparison-2x/{MangaJaNai-LICENSE,waifu2x-LICENSE}.txt artifacts/model-pack/
+          cp licenses/Real-CUGAN-MIT.txt artifacts/model-pack/
           cp models/quicksrnet-medium-2x/LICENSE-AIMET-Model-Zoo.txt artifacts/model-pack/QuickSRNet-LICENSE.txt
           cp models/quicksrnet-medium-2x/NOTICE.txt artifacts/model-pack/QuickSRNet-NOTICE.txt
           cp models/quicksrnet-medium-2x/source.lock.json artifacts/model-pack/quicksrnet-medium-2x-source.lock.json

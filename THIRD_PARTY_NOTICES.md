@@ -166,3 +166,16 @@ the conversion script and the full GPL-3.0 license text.
 ## QuickSRNet Medium
 
 Qualcomm AIMET Model Zoo provides the Medium 2× checkpoint under its [BSD 3-Clause license](models/quicksrnet-medium-2x/LICENSE-AIMET-Model-Zoo.txt). The [conversion notice](models/quicksrnet-medium-2x/NOTICE.txt) and license accompany the generated assets. The MindSpore Lite schema sources retain their Apache 2.0 notices.
+
+## Reader model pack 1.1.8
+
+MangaJaNai 1200p V1 is by the-database. The 12-block student is a modified work distributed under the same
+[CC BY-NC-SA 4.0 license](https://github.com/the-database/MangaJaNai/blob/1.0.0/LICENSE).
+Changes include replacing eleven RRDB blocks with a fitted convolution, distilling three reconstruction
+layers, converting to FP16 MindIR and specializing the tile core to 176×240. These weights may only be used
+noncommercially. See MangaJaNai-LICENSE.txt in the release. The model reconstructs monochrome screentones;
+color and painted textures can be substantially altered.
+
+Real-CUGAN SE, Pro and Nose use the upstream 2× no-denoise weights. The two waifu2x models use upconv7 anime
+art noise2 and CUNet noise2. Source revisions and hashes are recorded in models/reader-comparison-2x/sources.json.
+The Real-CUGAN and waifu2x MIT notices are included with the release.

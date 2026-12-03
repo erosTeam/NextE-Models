@@ -218,3 +218,12 @@ python scripts/convert_comic_text_mask_ctd_to_ncnn.py \
 ## QuickSRNet Medium 2×
 
 统一模型包从 model-pack-v1.1.7 起提供经过 197 和 237 真机验证的 FP16 MindIR 和 ncnn 参数、权重。模型文件按需下载。来源、固定校验值及转换输入见 [source.lock.json](models/quicksrnet-medium-2x/source.lock.json)，设备读数见 [device-validation.json](models/quicksrnet-medium-2x/device-validation.json)。
+
+## 1.1.8 阅读器模型
+
+新增 Real-CUGAN SE、Pro、Nose 的 2× 无降噪版、waifu2x Fast（upconv7 noise2）、waifu2x CUNet noise2 和 MangaJaNai 12 块蒸馏版。
+普通版 680×960 黑白漫画四页在 197、237 的原生耗时中位数收录于各模型的 deviceValidation。
+MangaJaNai 针对黑白网点，彩页可能接近灰度，墨刷可能被重画为网点。该派生权重按 CC BY-NC-SA 4.0 非商业许可分发。
+
+转换入口为 models/reader-comparison-2x/build.py。模型仓只保存固定来源、转换参数及 12 块学生模型四个拟合卷积的参数。
+完整可执行模型由标签工作流生成并校验，放在 Release。
