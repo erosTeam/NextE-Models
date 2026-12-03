@@ -179,3 +179,6 @@ color and painted textures can be substantially altered.
 Real-CUGAN SE, Pro and Nose use the upstream 2× no-denoise weights. The two waifu2x models use upconv7 anime
 art noise2 and CUNet noise2. Source revisions and hashes are recorded in models/reader-comparison-2x/sources.json.
 The Real-CUGAN and waifu2x MIT notices are included with the release.
+
+The optional 8-RRDB student in 1.1.9 uses the same the-database MangaJaNai V1 weights and CC BY-NC-SA 4.0 license.
+It replaces fifteen RRDB blocks with one fitted convolution and distills three reconstruction layers. Both versions are 2× whole-page models.

@@ -1,4 +1,4 @@
-"""Build the six reader graphs from verified source weights and graph layouts."""
+"""Build the reader graphs from verified source weights and graph layouts."""
 import argparse
 import hashlib
 import json
@@ -73,17 +73,27 @@ def build_manga(cache, output, flatc):
     teacher = cache / "mangajanai-teacher.ms"
     subprocess.run([sys.executable, str(model_dir / "export.py"), str(checkpoint),
                     str(output / "realesrgan-x2plus-180-fp16.ms"), str(teacher)], check=True)
+    build_student(teacher, cache, output, recipe, 12, flatc, model_dir)
+    build_student(teacher, cache, output, json.loads((HERE / "manga-8-source.json").read_text()), 8, flatc, model_dir)
+
+
+def build_student(teacher, cache, output, recipe, blocks, flatc, model_dir):
     graph = bytearray(teacher.read_bytes())
-    adapter = HERE / "student-12-adapter.npz"
+    adapter = HERE / f"student-{blocks}-adapter.npz"
     verified_bytes(adapter, recipe["adapterSha256"])
     with np.load(adapter, allow_pickle=False) as parameters:
         for destination, name in recipe["tensors"]:
             data = parameters[name].tobytes()
             graph[destination:destination + len(data)] = data
     rewrite_graph_metadata(graph, recipe["graphEdits"])
+    target = output / recipe["artifact"]["fileName"]
+    if blocks == 8:
+        # Preserve the exact 176x240 graph validated on both devices.
+        target.write_bytes(graph)
+        verified_bytes(target, recipe["artifact"]["sha256"])
+        return
     student = cache / "mangajanai-student.ms"
     student.write_bytes(graph)
-    target = output / recipe["artifact"]["fileName"]
     subprocess.run([sys.executable, str(model_dir / "experiments/distilled/pack_runtime_12.py"),
                     str(student), str(target), "--flatc", str(flatc), "--schema",
                     str(ROOT / "models/quicksrnet-medium-2x")], check=True)
